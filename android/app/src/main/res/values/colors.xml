@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="alarm_background">#FF7A1010</color>
-    <color name="alarm_accent">#FFFFD54F</color>
+    <!-- Tela do alarme: petróleo e âmbar do ícone do app. -->
+    <color name="alarm_background_top">#FF00695C</color>
+    <color name="alarm_background_bottom">#FF00302B</color>
+    <color name="alarm_halo">#1AFFFFFF</color>
+    <color name="alarm_card">#1AFFFFFF</color>
+    <color name="alarm_card_stroke">#26FFFFFF</color>
+    <color name="alarm_accent">#FFFFB300</color>
     <color name="alarm_text">#FFFFFFFF</color>
-    <color name="alarm_text_secondary">#FFFFE0E0</color>
-    <color name="alarm_button_primary">#FFFFFFFF</color>
-    <color name="alarm_button_primary_text">#FF7A1010</color>
-    <color name="alarm_button_secondary">#FFFFD54F</color>
-    <color name="alarm_button_secondary_text">#FF1A1A1A</color>
+    <color name="alarm_text_secondary">#FFB2DFDB</color>
+    <color name="alarm_late">#FFFFAB91</color>
+    <color name="alarm_button_primary">#FFFFB300</color>
+    <color name="alarm_button_primary_text">#FF2B1D00</color>
+    <color name="alarm_button_secondary">#FFFFFFFF</color>
+    <color name="alarm_button_secondary_text">#FF00594F</color>
+    <color name="alarm_button_ripple">#33000000</color>
     <color name="notification_accent">#FF00796B</color>
     <color name="notification_late">#FFC62828</color>
 </resources>

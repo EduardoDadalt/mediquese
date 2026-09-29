@@ -1,5 +1,9 @@
 package com.eduardodadalt.mediquese.alarm.ui
 
+import android.animation.Keyframe
+import android.animation.ObjectAnimator
+import android.animation.PropertyValuesHolder
+import android.animation.ValueAnimator
 import android.app.Activity
 import android.app.KeyguardManager
 import android.content.Intent
@@ -8,10 +12,12 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.util.TypedValue
+import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.view.WindowManager
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.eduardodadalt.mediquese.MainActivity
@@ -33,6 +39,8 @@ class AlarmActivity : Activity() {
     private lateinit var meds: LinearLayout
     private lateinit var status: TextView
     private lateinit var silence: Button
+    private lateinit var icon: ImageView
+    private var swing: ObjectAnimator? = null
 
     private val listener: () -> Unit = { render() }
     private val ticker = object : Runnable {
@@ -74,6 +82,7 @@ class AlarmActivity : Activity() {
         meds = findViewById(R.id.alarm_meds)
         status = findViewById(R.id.alarm_status)
         silence = findViewById(R.id.alarm_silence)
+        icon = findViewById(R.id.alarm_icon)
         silence.setOnClickListener { AlarmService.silence(this) }
         findViewById<Button>(R.id.alarm_open_app).setOnClickListener { openApp() }
     }
@@ -89,6 +98,7 @@ class AlarmActivity : Activity() {
         // O som NÃO para ao sair da tela; só pelos botões ou pelo tempo configurado.
         AlarmState.removeListener(listener)
         handler.removeCallbacks(ticker)
+        updateSwing(false)
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
@@ -107,25 +117,32 @@ class AlarmActivity : Activity() {
         val active = AlarmScheduler.activeList(this)
         val snapshot = AlarmScheduler.snapshot(this)
         meds.removeAllViews()
-        if (AlarmState.testRinging) addLine("Teste do alarme", "Está tudo funcionando.")
+        if (AlarmState.testRinging) addMed("Teste do alarme", "", "Está tudo funcionando.", late = false, stock = "")
         for (a in active.sortedBy { it.scheduledAt }) {
             val lateMin = max(0L, (now - a.scheduledAt) / 60_000)
             val timing = "Horário: ${TimeText.format(a.scheduledAt)}" +
-                if (lateMin >= 1) " · atrasado $lateMin min" else ""
+                if (lateMin >= 1) ", atrasado $lateMin min" else ""
             val slot = snapshot.slot(a.slotId)
             val stock = if (slot?.stockLow == true && slot.stockLeft != null) {
-                "\nAtenção: restam ${formatQty(slot.stockLeft)}"
+                "Atenção: restam ${formatQty(slot.stockLeft)}"
             } else {
                 ""
             }
-            val title = if (a.dose.isBlank()) a.medName else "${a.medName}\n${a.dose}"
-            addLine(title, timing + stock)
+            addMed(a.medName, a.dose, timing, late = lateMin >= 1, stock = stock)
         }
         if (active.isEmpty() && !AlarmState.testRinging) {
-            addLine("Nenhum remédio pendente", "")
+            meds.addView(
+                TextView(this).apply {
+                    text = "Nenhum remédio pendente"
+                    gravity = Gravity.CENTER
+                    setTextColor(getColor(R.color.alarm_text_secondary))
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
+                },
+            )
         }
 
         silence.visibility = if (AlarmState.ringing) View.VISIBLE else View.GONE
+        updateSwing(AlarmState.ringing)
         val nextRing = active.mapNotNull { it.nextRingAt }.minOrNull()
         status.text = when {
             AlarmState.ringing -> "Quando tomar, confirme no aplicativo."
@@ -135,27 +152,45 @@ class AlarmActivity : Activity() {
         }
     }
 
-    private fun addLine(title: String, subtitle: String) {
-        val t = TextView(this).apply {
-            text = title
-            setTextColor(getColor(R.color.alarm_text))
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 30f)
-            setTypeface(typeface, android.graphics.Typeface.BOLD)
-            setPadding(0, dp(12), 0, 0)
+    private fun addMed(name: String, dose: String, timing: String, late: Boolean, stock: String) {
+        val item = layoutInflater.inflate(R.layout.alarm_med_item, meds, false)
+        item.findViewById<TextView>(R.id.med_name).text = name
+        item.findViewById<TextView>(R.id.med_dose).showOrHide(dose)
+        item.findViewById<TextView>(R.id.med_timing).apply {
+            showOrHide(timing)
+            if (late) setTextColor(getColor(R.color.alarm_late))
         }
-        meds.addView(t)
-        if (subtitle.isNotBlank()) {
-            meds.addView(
-                TextView(this).apply {
-                    text = subtitle
-                    setTextColor(getColor(R.color.alarm_text_secondary))
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
-                },
-            )
-        }
+        item.findViewById<TextView>(R.id.med_stock).showOrHide(stock)
+        meds.addView(item)
     }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+    private fun TextView.showOrHide(value: String) {
+        text = value
+        visibility = if (value.isBlank()) View.GONE else View.VISIBLE
+    }
+
+    /** Balança o despertador enquanto toca, como um relógio de sino. Respeita "remover animações". */
+    private fun updateSwing(ringing: Boolean) {
+        val shouldSwing = ringing && ValueAnimator.areAnimatorsEnabled()
+        if (shouldSwing == (swing != null)) return
+        if (!shouldSwing) {
+            swing?.cancel()
+            swing = null
+            icon.rotation = 0f
+            return
+        }
+        // Chacoalha por ~0,6 s e descansa até completar 1,4 s.
+        val angles = floatArrayOf(0f, -12f, 12f, -12f, 12f, -10f, 10f, -6f, 6f, 0f)
+        val frames = angles.mapIndexed { i, deg -> Keyframe.ofFloat(i * 0.05f, deg) } + Keyframe.ofFloat(1f, 0f)
+        swing = ObjectAnimator.ofPropertyValuesHolder(
+            icon,
+            PropertyValuesHolder.ofKeyframe(View.ROTATION, *frames.toTypedArray()),
+        ).apply {
+            duration = 1_400
+            repeatCount = ValueAnimator.INFINITE
+            start()
+        }
+    }
 
     private fun formatQty(v: Double): String =
         if (v == Math.floor(v)) "${v.toLong()}" else String.format(java.util.Locale("pt", "BR"), "%.1f", v)
