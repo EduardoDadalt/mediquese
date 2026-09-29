@@ -158,7 +158,7 @@ object Notifications {
         val (title, text) = describe(active, test)
         val fullScreen = alarmActivityIntent(context)
         return NotificationCompat.Builder(context, CH_ALARM)
-            .setSmallIcon(R.drawable.ic_stat_pill)
+            .setSmallIcon(R.drawable.ic_stat_alarm)
             .setColor(context.getColor(R.color.notification_accent))
             .setContentTitle(title)
             .setContentText(text.lineSequence().firstOrNull() ?: "")
@@ -186,7 +186,7 @@ object Notifications {
         val (title, text) = describe(active, test)
         val fullScreen = alarmActivityIntent(context)
         val n = NotificationCompat.Builder(context, CH_ALARM_FALLBACK)
-            .setSmallIcon(R.drawable.ic_stat_pill)
+            .setSmallIcon(R.drawable.ic_stat_alarm)
             .setContentTitle(title)
             .setContentText(text.lineSequence().firstOrNull() ?: "")
             .setStyle(NotificationCompat.BigTextStyle().bigText("$text\n\nConfirme no aplicativo quando tomar."))
@@ -289,7 +289,7 @@ object Notifications {
         val total = (at - startAt).coerceAtLeast(1)
         val progress = (now - startAt).toFloat() / total
         val n = NotificationCompat.Builder(context, CH_PRE)
-            .setSmallIcon(R.drawable.ic_stat_pill)
+            .setSmallIcon(R.drawable.ic_stat_alarm)
             .setColor(context.getColor(R.color.notification_accent))
             .setTimerContent(context, title, text, "O alarme vai tocar às $time", at, true, progress, R.color.notification_accent)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
@@ -343,7 +343,7 @@ object Notifications {
             caption = "Era às $since · abra o app e toque em TOMEI"
         }
         val builder = NotificationCompat.Builder(context, CH_LATE)
-            .setSmallIcon(R.drawable.ic_stat_pill)
+            .setSmallIcon(R.drawable.ic_stat_alarm)
             .setColor(context.getColor(R.color.notification_late))
             .setTimerContent(context, title, text, caption, first.scheduledAt, false, progress, R.color.notification_late)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
@@ -360,7 +360,7 @@ object Notifications {
     fun showLowStock(context: Context, medId: Long, medName: String, left: String) {
         ensureChannels(context)
         val n = NotificationCompat.Builder(context, CH_STOCK)
-            .setSmallIcon(R.drawable.ic_stat_pill)
+            .setSmallIcon(R.drawable.ic_stat_alarm)
             .setColor(context.getColor(R.color.notification_accent))
             .setContentTitle("$medName está acabando")
             .setContentText("Restam $left. Providencie mais.")

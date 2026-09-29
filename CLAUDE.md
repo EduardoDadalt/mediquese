@@ -119,6 +119,9 @@ O app tem duas metades:
 - **Versões Android:** `res/drawable/ic_launcher_{background,foreground,monochrome}.xml` e
   `res/mipmap-anydpi-v26/ic_launcher.xml`. Alterou o SVG? Atualize esses VectorDrawables à mão
   com os mesmos caminhos.
+- **Notificações:** `res/drawable/ic_stat_alarm.xml` é a silhueta monocromática, recortada sem a
+  margem do ícone adaptativo e com traços mais grossos para 24dp. Mantenha em sincronia com o
+  monocromático.
 - **Monocromático:** o sistema pinta tudo que não é transparente. Faça os furos com contornos
   em sentido oposto (regra nonzero), nunca com preto.
 - **PNGs dos `mipmap-*dpi` e `branding/icon-512.png`:** gerados a partir do SVG com
