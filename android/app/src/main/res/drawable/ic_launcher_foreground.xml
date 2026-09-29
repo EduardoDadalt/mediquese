@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Frente do ícone adaptativo: despertador com uma cápsula no lugar dos ponteiros.
+  Fonte: branding/icon.svg (manter em sincronia). Conteúdo dentro da zona segura (raio 33).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Sinos -->
+    <path
+        android:fillColor="#FFFFD54F"
+        android:pathData="M30,38.5a8.5,8.5 0,1 0,17 0a8.5,8.5 0,1 0,-17 0z M61,38.5a8.5,8.5 0,1 0,17 0a8.5,8.5 0,1 0,-17 0z" />
+    <!-- Martelo -->
+    <path
+        android:pathData="M54,29.5V34"
+        android:strokeWidth="3.5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+    <!-- Pés -->
+    <path
+        android:pathData="M44.5,76L40.5,81M63.5,76L67.5,81"
+        android:strokeWidth="4.5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+    <!-- Mostrador -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M31,57a23,23 0,1 0,46 0a23,23 0,1 0,-46 0z" />
+    <path
+        android:pathData="M34.5,57a19.5,19.5 0,1 0,39 0a19.5,19.5 0,1 0,-39 0z"
+        android:strokeWidth="1.5"
+        android:strokeColor="#FFB2DFDB" />
+    <!-- Marcas de 12, 3, 6 e 9 horas -->
+    <path
+        android:fillColor="#FF4DB6AC"
+        android:pathData="M52.3,41a1.7,1.7 0,1 0,3.4 0a1.7,1.7 0,1 0,-3.4 0z M68.3,57a1.7,1.7 0,1 0,3.4 0a1.7,1.7 0,1 0,-3.4 0z M52.3,73a1.7,1.7 0,1 0,3.4 0a1.7,1.7 0,1 0,-3.4 0z M36.3,57a1.7,1.7 0,1 0,3.4 0a1.7,1.7 0,1 0,-3.4 0z" />
+    <!-- Cápsula no lugar dos ponteiros -->
+    <group
+        android:pivotX="54"
+        android:pivotY="57"
+        android:rotation="-45">
+        <path
+            android:fillColor="#FF00796B"
+            android:pathData="M54,51.25H45.75a5.75,5.75 0,0 0,0 11.5H54z" />
+        <path
+            android:fillColor="#FFFFB300"
+            android:pathData="M54,51.25h8.25a5.75,5.75 0,0 1,0 11.5H54z" />
+        <path
+            android:fillAlpha="0.45"
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M46.6,53h4.3a1.1,1.1 0,0 1,0 2.2h-4.3a1.1,1.1 0,0 1,0 -2.2z" />
+    </group>
+</vector>

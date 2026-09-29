@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Camada monocromática do ícone (ícones temáticos do Android 13+). O sistema pinta com uma cor
+  só tudo o que não é transparente, então o mostrador vira um anel, os sinos são recortados em
+  volta dele e metade da cápsula fica vazada. Furos usam contornos em sentido oposto (regra
+  nonzero), igual ao VectorDrawable.
+  Versão Android: android/app/src/main/res/drawable/ic_launcher_monochrome.xml.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+  <defs>
+    <!-- Tudo menos um disco de raio 25 em volta do mostrador (folga entre sinos e anel). -->
+    <clipPath id="outsideFace">
+      <path clip-rule="nonzero" d="M0 0H108V108H0Z M29 57a25 25 0 0 0 50 0a25 25 0 0 0 -50 0Z"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#outsideFace)" fill="#FFFFFF">
+    <circle cx="38.5" cy="38.5" r="8.5"/>
+    <circle cx="69.5" cy="38.5" r="8.5"/>
+  </g>
+
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+    <path d="M54 29.5V34" stroke-width="3.5"/>
+    <path d="M44.5 76L40.5 81M63.5 76L67.5 81" stroke-width="4.5"/>
+  </g>
+
+  <!-- Anel do mostrador: externo em um sentido, interno no outro. -->
+  <path fill="#FFFFFF" fill-rule="nonzero"
+        d="M31 57a23 23 0 1 0 46 0a23 23 0 1 0 -46 0Z M34.5 57a19.5 19.5 0 1 1 39 0a19.5 19.5 0 1 1 -39 0Z"/>
+
+  <g transform="rotate(-45 54 57)">
+    <path d="M54 51.25H45.75a5.75 5.75 0 0 0 0 11.5H54Z" fill="#FFFFFF"/>
+    <path d="M54 52.05h8.25a4.95 4.95 0 0 1 0 9.9H54Z" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+  </g>
+</svg>
