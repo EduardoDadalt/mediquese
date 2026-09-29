@@ -112,6 +112,18 @@ O app tem duas metades:
 - **`diag/Diagnostics.kt`**: status das permissões e atalhos de configuração (inclusive da
   Samsung), exibidos em Ajustes → Diagnóstico e no onboarding.
 
+### Ícone
+
+- **Fontes:** `branding/icon.svg` (colorido) e `branding/icon-monochrome.svg` (ícones temáticos),
+  numa grade 108×108 com o conteúdo dentro do círculo seguro de raio 33.
+- **Versões Android:** `res/drawable/ic_launcher_{background,foreground,monochrome}.xml` e
+  `res/mipmap-anydpi-v26/ic_launcher.xml`. Alterou o SVG? Atualize esses VectorDrawables à mão
+  com os mesmos caminhos.
+- **Monocromático:** o sistema pinta tudo que não é transparente. Faça os furos com contornos
+  em sentido oposto (regra nonzero), nunca com preto.
+- **PNGs dos `mipmap-*dpi` e `branding/icon-512.png`:** gerados a partir do SVG com
+  `rsvg-convert`.
+
 ### Restrições que valem para qualquer mudança no motor
 
 - Tudo que roda no disparo ou no boot precisa ser `directBootAware` e só pode ler armazenamento

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Ícone do Mediquese: despertador com uma cápsula de remédio no lugar dos ponteiros.
+  Grade de 108×108 do ícone adaptativo do Android; o conteúdo fica dentro da zona segura
+  (círculo de raio 33 centrado em 54,54). As versões em VectorDrawable ficam em
+  android/app/src/main/res/drawable/ic_launcher_*.xml e precisam ser mantidas em sincronia.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00897B"/>
+      <stop offset="1" stop-color="#00594F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo -->
+  <rect width="108" height="108" fill="url(#bg)"/>
+
+  <!-- Sinos e martelo do despertador -->
+  <circle cx="38.5" cy="38.5" r="8.5" fill="#FFD54F"/>
+  <circle cx="69.5" cy="38.5" r="8.5" fill="#FFD54F"/>
+  <path d="M54 29.5V34" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Pés -->
+  <path d="M44.5 76L40.5 81M63.5 76L67.5 81" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Mostrador -->
+  <circle cx="54" cy="57" r="23" fill="#FFFFFF"/>
+  <circle cx="54" cy="57" r="19.5" fill="none" stroke="#B2DFDB" stroke-width="1.5"/>
+
+  <!-- Marcas de 12, 3, 6 e 9 horas -->
+  <g fill="#4DB6AC">
+    <circle cx="54" cy="41" r="1.7"/>
+    <circle cx="70" cy="57" r="1.7"/>
+    <circle cx="54" cy="73" r="1.7"/>
+    <circle cx="38" cy="57" r="1.7"/>
+  </g>
+
+  <!-- Cápsula no lugar dos ponteiros -->
+  <g transform="rotate(-45 54 57)">
+    <path d="M54 51.25H45.75a5.75 5.75 0 0 0 0 11.5H54Z" fill="#00796B"/>
+    <path d="M54 51.25h8.25a5.75 5.75 0 0 1 0 11.5H54Z" fill="#FFB300"/>
+    <rect x="45.5" y="53" width="6.5" height="2.2" rx="1.1" fill="#FFFFFF" fill-opacity="0.45"/>
+  </g>
+</svg>
