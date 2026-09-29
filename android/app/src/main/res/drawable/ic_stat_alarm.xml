@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ícone das notificações (barra de status): silhueta do despertador com cápsula do logo.
+  Derivado de ic_launcher_monochrome.xml (branding/icon-monochrome.svg), recortado sem a margem
+  do ícone adaptativo (viewport de 60 centrado no desenho) e com traços mais grossos para
+  continuar legível em 24dp: anel do mostrador e contorno da cápsula.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="60"
+    android:viewportHeight="60">
+    <group
+        android:translateX="-24"
+        android:translateY="-25.5">
+        <!-- Sinos recortados em volta do mostrador -->
+        <group>
+            <clip-path android:pathData="M0,0H108V108H0Z M29,57a25,25 0,0 0,50 0a25,25 0,0 0,-50 0Z" />
+            <path
+                android:fillColor="#FFFFFFFF"
+                android:pathData="M30,38.5a8.5,8.5 0,1 0,17 0a8.5,8.5 0,1 0,-17 0z M61,38.5a8.5,8.5 0,1 0,17 0a8.5,8.5 0,1 0,-17 0z" />
+        </group>
+        <path
+            android:pathData="M54,29.5V34"
+            android:strokeWidth="3.5"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M44.5,76L40.5,81M63.5,76L67.5,81"
+            android:strokeWidth="4.5"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round" />
+        <!-- Anel do mostrador (mais grosso que no ícone do app) -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="nonZero"
+            android:pathData="M31,57a23,23 0,1 0,46 0a23,23 0,1 0,-46 0Z M35.5,57a18.5,18.5 0,1 1,37 0a18.5,18.5 0,1 1,-37 0Z" />
+        <!-- Cápsula: metade cheia, metade vazada -->
+        <group
+            android:pivotX="54"
+            android:pivotY="57"
+            android:rotation="-45">
+            <path
+                android:fillColor="#FFFFFFFF"
+                android:pathData="M54,51.25H45.75a5.75,5.75 0,0 0,0 11.5H54z" />
+            <path
+                android:pathData="M54,52.45h8.25a4.55,4.55 0,0 1,0 9.1H54z"
+                android:strokeWidth="2.4"
+                android:strokeColor="#FFFFFFFF" />
+        </group>
+    </group>
+</vector>
