@@ -17,9 +17,9 @@
     </style>
     <!-- Tela do alarme: fundo escuro de alto contraste, sem barra de título. -->
     <style name="AlarmTheme" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/alarm_background</item>
+        <item name="android:windowBackground">@drawable/alarm_background</item>
         <item name="android:colorAccent">@color/alarm_accent</item>
-        <item name="android:statusBarColor">@color/alarm_background</item>
-        <item name="android:navigationBarColor">@color/alarm_background</item>
+        <item name="android:statusBarColor">@color/alarm_background_top</item>
+        <item name="android:navigationBarColor">@color/alarm_background_bottom</item>
     </style>
 </resources>
