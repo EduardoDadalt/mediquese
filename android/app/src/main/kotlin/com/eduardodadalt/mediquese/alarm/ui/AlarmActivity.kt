@@ -19,6 +19,7 @@ import android.view.WindowManager
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import com.eduardodadalt.mediquese.MainActivity
 import com.eduardodadalt.mediquese.R
@@ -40,6 +41,11 @@ class AlarmActivity : Activity() {
     private lateinit var status: TextView
     private lateinit var silence: Button
     private lateinit var icon: ImageView
+    private lateinit var halo: View
+    private lateinit var scroll: ScrollView
+    private lateinit var content: View
+    private lateinit var title: View
+    private var compactLevel = 0
     private var swing: ObjectAnimator? = null
 
     private val listener: () -> Unit = { render() }
@@ -83,6 +89,14 @@ class AlarmActivity : Activity() {
         status = findViewById(R.id.alarm_status)
         silence = findViewById(R.id.alarm_silence)
         icon = findViewById(R.id.alarm_icon)
+        halo = findViewById(R.id.alarm_halo)
+        scroll = findViewById(R.id.alarm_scroll)
+        content = findViewById(R.id.alarm_content)
+        title = findViewById(R.id.alarm_title)
+        // A área útil muda com as barras do sistema e quando o botão "Silenciar" some.
+        scroll.addOnLayoutChangeListener { _, _, top, _, bottom, _, oldTop, _, oldBottom ->
+            if (bottom - top != oldBottom - oldTop) scroll.post { fitToScreen() }
+        }
         silence.setOnClickListener { AlarmService.silence(this) }
         findViewById<Button>(R.id.alarm_open_app).setOnClickListener { openApp() }
     }
@@ -143,6 +157,7 @@ class AlarmActivity : Activity() {
 
         silence.visibility = if (AlarmState.ringing) View.VISIBLE else View.GONE
         updateSwing(AlarmState.ringing)
+        scroll.post { fitToScreen() }
         val nextRing = active.mapNotNull { it.nextRingAt }.minOrNull()
         status.text = when {
             AlarmState.ringing -> "Quando tomar, confirme no aplicativo."
@@ -163,6 +178,38 @@ class AlarmActivity : Activity() {
         item.findViewById<TextView>(R.id.med_stock).showOrHide(stock)
         meds.addView(item)
     }
+
+    /**
+     * Garante espaço para os remédios: se o conteúdo não couber sem rolar, esconde o despertador,
+     * depois diminui o relógio (a hora também está na barra de status) e por fim esconde o título.
+     * Se ainda não couber, o conteúdo rola, com a barra de rolagem sempre visível ao lado.
+     */
+    private fun fitToScreen() {
+        val available = scroll.height - scroll.paddingTop - scroll.paddingBottom
+        val width = scroll.width - scroll.paddingLeft - scroll.paddingRight
+        if (available <= 0 || width <= 0) return
+        val widthSpec = View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY)
+        val heightSpec = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+        for (level in 0..MAX_COMPACT) {
+            applyCompact(level)
+            content.measure(widthSpec, heightSpec)
+            if (content.measuredHeight <= available) break
+        }
+        // Só reserva espaço para a barra de rolagem quando há o que rolar.
+        val barSpace = if (content.measuredHeight > available) dp(12) else 0
+        if (content.paddingRight != barSpace) content.setPadding(0, 0, barSpace, 0)
+    }
+
+    /** 0 = completo, 1 = sem o despertador, 2 = relógio menor, 3 = sem o título. */
+    private fun applyCompact(level: Int) {
+        if (level == compactLevel) return
+        compactLevel = level
+        halo.visibility = if (level >= 1) View.GONE else View.VISIBLE
+        clock.setTextSize(TypedValue.COMPLEX_UNIT_SP, if (level >= 2) 56f else 88f)
+        title.visibility = if (level >= 3) View.GONE else View.VISIBLE
+    }
+
+    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
     private fun TextView.showOrHide(value: String) {
         text = value
@@ -220,5 +267,10 @@ class AlarmActivity : Activity() {
                 .putExtra(Notifications.EXTRA_FROM_ALARM, true),
         )
         finish()
+    }
+
+    private companion object {
+        /** Último nível de [applyCompact]. */
+        const val MAX_COMPACT = 3
     }
 }

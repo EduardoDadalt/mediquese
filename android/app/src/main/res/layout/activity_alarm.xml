@@ -7,80 +7,94 @@
     android:orientation="vertical"
     android:padding="24dp">
 
-    <!-- Despertador do ícone do app; balança enquanto o alarme toca. Ampliado porque o
-         desenho do ícone adaptativo tem margem de segurança. -->
-    <FrameLayout
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="8dp"
-        android:background="@drawable/alarm_halo">
-
-        <ImageView
-            android:id="@+id/alarm_icon"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:importantForAccessibility="no"
-            android:scaleType="fitCenter"
-            android:scaleX="1.45"
-            android:scaleY="1.45"
-            android:src="@drawable/ic_launcher_foreground" />
-    </FrameLayout>
-
-    <TextView
-        android:id="@+id/alarm_title"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:fontFamily="sans-serif-medium"
-        android:gravity="center"
-        android:text="@string/alarm_title"
-        android:textColor="@color/alarm_accent"
-        android:textSize="26sp" />
-
-    <TextView
-        android:id="@+id/alarm_clock"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:fontFamily="sans-serif-light"
-        android:fontFeatureSettings="tnum"
-        android:gravity="center"
-        android:includeFontPadding="false"
-        android:textColor="@color/alarm_text"
-        android:textSize="88sp" />
-
+    <!-- Tudo menos os botões rola. Se não couber, AlarmActivity.fitToScreen primeiro esconde o
+         despertador e diminui o relógio, para o remédio nunca ficar espremido. -->
     <ScrollView
+        android:id="@+id/alarm_scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="20dp"
         android:layout_weight="1"
-        android:fadingEdgeLength="24dp"
-        android:requiresFadingEdge="vertical">
+        android:fadeScrollbars="false"
+        android:scrollbarStyle="outsideOverlay">
 
         <LinearLayout
-            android:id="@+id/alarm_meds"
+            android:id="@+id/alarm_content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical" />
-    </ScrollView>
+            android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/alarm_status"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:gravity="center"
-        android:lineSpacingMultiplier="1.1"
-        android:textColor="@color/alarm_text_secondary"
-        android:textSize="20sp" />
+            <!-- Despertador do ícone do app; balança enquanto o alarme toca. Ampliado porque o
+                 desenho do ícone adaptativo tem margem de segurança. -->
+            <FrameLayout
+                android:id="@+id/alarm_halo"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/alarm_halo">
+
+                <ImageView
+                    android:id="@+id/alarm_icon"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter"
+                    android:scaleX="1.45"
+                    android:scaleY="1.45"
+                    android:src="@drawable/ic_launcher_foreground" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/alarm_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:text="@string/alarm_title"
+                android:textColor="@color/alarm_accent"
+                android:textSize="26sp" />
+
+            <TextView
+                android:id="@+id/alarm_clock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-light"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:textColor="@color/alarm_text"
+                android:textSize="88sp" />
+
+            <LinearLayout
+                android:id="@+id/alarm_meds"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/alarm_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:lineSpacingMultiplier="1.1"
+                android:textColor="@color/alarm_text_secondary"
+                android:textSize="20sp" />
+        </LinearLayout>
+    </ScrollView>
 
     <Button
         android:id="@+id/alarm_silence"
         android:layout_width="match_parent"
-        android:layout_height="88dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:background="@drawable/alarm_button_primary"
         android:fontFamily="sans-serif-medium"
+        android:minHeight="88dp"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp"
         android:stateListAnimator="@null"
         android:text="@string/alarm_silence"
         android:textAllCaps="false"
@@ -90,10 +104,13 @@
     <Button
         android:id="@+id/alarm_open_app"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:background="@drawable/alarm_button_secondary"
         android:fontFamily="sans-serif-medium"
+        android:minHeight="80dp"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp"
         android:stateListAnimator="@null"
         android:text="@string/alarm_open_app"
         android:textAllCaps="false"
