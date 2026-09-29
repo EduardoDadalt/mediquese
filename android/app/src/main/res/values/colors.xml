@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="alarm_background">#FF7A1010</color>
+    <color name="alarm_accent">#FFFFD54F</color>
+    <color name="alarm_text">#FFFFFFFF</color>
+    <color name="alarm_text_secondary">#FFFFE0E0</color>
+    <color name="alarm_button_primary">#FFFFFFFF</color>
+    <color name="alarm_button_primary_text">#FF7A1010</color>
+    <color name="alarm_button_secondary">#FFFFD54F</color>
+    <color name="alarm_button_secondary_text">#FF1A1A1A</color>
+    <color name="notification_accent">#FF00796B</color>
+    <color name="notification_late">#FFC62828</color>
+</resources>

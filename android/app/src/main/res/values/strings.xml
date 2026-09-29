@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alarm_title">HORA DO REMÉDIO</string>
+    <string name="alarm_silence">SILENCIAR</string>
+    <string name="alarm_open_app">Abrir o app para confirmar</string>
+</resources>

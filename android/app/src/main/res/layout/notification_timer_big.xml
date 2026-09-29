@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notificação expandida: remédios, contador bem grande, barra de progresso e legenda. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/timer_title"
+        android:textAppearance="@style/TextAppearance.Compat.Notification.Title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxLines="2" />
+
+    <TextView
+        android:id="@+id/timer_text"
+        android:textAppearance="@style/TextAppearance.Compat.Notification.Line2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:maxLines="4" />
+
+    <Chronometer
+        android:id="@+id/timer_chrono"
+        android:textAppearance="@style/TextAppearance.Compat.Notification.Title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:textSize="44sp"
+        android:textStyle="bold" />
+
+    <ProgressBar
+        android:id="@+id/timer_progress"
+        style="@android:style/Widget.Material.ProgressBar.Horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="12dp"
+        android:layout_marginTop="4dp"
+        android:max="1000"
+        android:progressBackgroundTint="#55888888"
+        android:progressTint="@color/notification_accent" />
+
+    <TextView
+        android:id="@+id/timer_caption"
+        android:textAppearance="@style/TextAppearance.Compat.Notification.Line2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:maxLines="2" />
+</LinearLayout>
