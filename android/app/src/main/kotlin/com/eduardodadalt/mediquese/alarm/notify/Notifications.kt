@@ -35,8 +35,11 @@ object Notifications {
     const val CH_ALARM = "alarm_v1"
     const val CH_ALARM_FALLBACK = "alarm_fallback_v1"
     const val CH_PRE = "prealert_v1"
-    const val CH_LATE = "late_v1"
-    const val CH_STOCK = "stock_v1"
+    const val CH_LATE = "late_v2"
+    const val CH_STOCK = "stock_v2"
+
+    // Versões antigas, com importância abaixo da máxima; apagadas em ensureChannels.
+    private val LEGACY_CHANNELS = listOf("late_v1", "stock_v1")
 
     const val ID_RING = 1001
     const val ID_PRE = 1002
@@ -55,6 +58,10 @@ object Notifications {
 
     fun ensureChannels(context: Context) {
         val nm = context.getSystemService(NotificationManager::class.java)
+        LEGACY_CHANNELS.forEach { nm.deleteNotificationChannel(it) }
+
+        // Todos os canais usam IMPORTANCE_HIGH, a maior importância que o Android aplica
+        // (IMPORTANCE_MAX não é usada pelo sistema).
 
         // O som do alarme vem do serviço (MediaPlayer em USAGE_ALARM), não do canal.
         nm.createNotificationChannel(
@@ -83,7 +90,7 @@ object Notifications {
             },
         )
         nm.createNotificationChannel(
-            NotificationChannel(CH_LATE, "Remédio atrasado", NotificationManager.IMPORTANCE_DEFAULT).apply {
+            NotificationChannel(CH_LATE, "Remédio atrasado", NotificationManager.IMPORTANCE_HIGH).apply {
                 description = "Contador de atraso até confirmar no app"
                 setSound(null, null)
                 enableVibration(false)
@@ -91,8 +98,9 @@ object Notifications {
             },
         )
         nm.createNotificationChannel(
-            NotificationChannel(CH_STOCK, "Estoque de remédios", NotificationManager.IMPORTANCE_DEFAULT).apply {
+            NotificationChannel(CH_STOCK, "Estoque de remédios", NotificationManager.IMPORTANCE_HIGH).apply {
                 description = "Aviso quando o remédio está acabando"
+                lockscreenVisibility = Notification.VISIBILITY_PUBLIC
             },
         )
     }
@@ -293,7 +301,7 @@ object Notifications {
             .setColor(context.getColor(R.color.notification_accent))
             .setTimerContent(context, title, text, "O alarme vai tocar às $time", at, true, progress, R.color.notification_accent)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setOnlyAlertOnce(true)
             .setContentIntent(openAppIntent(context, 12))
@@ -347,7 +355,7 @@ object Notifications {
             .setColor(context.getColor(R.color.notification_late))
             .setTimerContent(context, title, text, caption, first.scheduledAt, false, progress, R.color.notification_late)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setOngoing(true)
             .setAutoCancel(false)
@@ -365,6 +373,8 @@ object Notifications {
             .setContentTitle("$medName está acabando")
             .setContentText("Restam $left. Providencie mais.")
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setContentIntent(openAppIntent(context, 14))
             .setAutoCancel(true)
             .build()
