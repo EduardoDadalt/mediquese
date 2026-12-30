@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## O que é
 
-App **somente Android** (Flutter + Kotlin) que toca um alarme no horário de cada remédio da
-mãe do usuário. **Confiabilidade é o requisito nº 1**: um alarme que não toca pode causar um
-problema de saúde. Regras de produto que não podem ser quebradas:
+App **somente Android** (Flutter + Kotlin) que toca um alarme no horário de cada remédio.
+**Confiabilidade é o requisito nº 1**: um alarme que não toca pode causar um problema de saúde.
+Regras de produto que não podem ser quebradas:
 
 - A tela do alarme só silencia; a dose é confirmada **somente dentro do app** (botão "TOMEI").
 - Se a dose não for confirmada, o alarme **repete** (padrão: 3 min contados a partir de quando
@@ -36,7 +36,7 @@ flutter build apk --release   # assina com android/key.properties + android/app/
 - O `adb` fica em `~/Android/Sdk/platform-tools/adb`, fora do PATH. Existe um AVD
   `Medium_Phone` (API 34) para testes de ponta a ponta.
 - `key.properties` e o `.jks` não vão para o controle de versão e **não podem ser perdidos**:
-  atualizar o app no celular dela exige a mesma chave; sem ela, só desinstalando, o que apaga
+  atualizar o app já instalado exige a mesma chave; sem ela, só desinstalando, o que apaga
   os dados. Sem `key.properties`, o release sai sem assinatura (de propósito, nunca com a chave
   de debug).
 - **Sempre teste o APK de release antes de entregar.** O R8 já quebrou o app só no release (o
